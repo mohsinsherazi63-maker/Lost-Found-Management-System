@@ -1,44 +1,18 @@
 from django.urls import path
-
 from . import views
-
-
 from django.conf import settings
 from django.conf.urls.static import static
 
-
-
 urlpatterns = [
-
-    path(
-        '',
-        views.home,
-        name='home'
-    ),
-
-    path(
-        'register/',
-        views.register_view,
-        name='register'
-    ),
-
-    path(
-        'login/',
-        views.login_view,
-        name='login'
-    ),
-
-    path(
-        'logout/',
-        views.logout_view,
-        name='logout'
-    ),
-    
+    path('', views.home, name='home'),
+    path('register/', views.register_view, name='register'),
+    path('login/', views.login_view, name='login'),
+    path('logout/', views.logout_view, name='logout'),
     path('add-lost/', views.add_lost_item, name='add_lost'),
-    
     path('add-found/', views.add_found_item, name='add_found'),
-    
     path('claim/<int:id>/', views.claim_item, name='claim_item'),
+    path('my-claims/', views.my_claims, name='my_claims'),   # NAYA
+    path('my-items/', views.my_items, name='my_items'),       # NAYA
 ]
 
 urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h3 class="mb-4 fw-bold">📋 Mere Claim Requests</h3>
+
+{% if claims %}
+<div class="table-responsive">
+    <table class="table table-bordered table-hover bg-white shadow-sm rounded">
+        <thead class="table-dark">
+            <tr>
+                <th>Item</th>
+                <th>Message</th>
+                <th>Status</th>
+                <th>Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for claim in claims %}
+            <tr>
+                <td>{{ claim.item.title }}</td>
+                <td>{{ claim.message|truncatewords:10 }}</td>
+                <td>
+                    {% if claim.status == 'Approved' %}
+                    <span class="badge bg-success">✅ Approved</span>
+                    {% elif claim.status == 'Rejected' %}
+                    <span class="badge bg-danger">❌ Rejected</span>
+                    {% else %}
+                    <span class="badge bg-warning text-dark">⏳ Pending</span>
+                    {% endif %}
+                </td>
+                <td>{{ claim.created_at|date:"d M Y" }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<div class="alert alert-info">Tumne abhi tak koi claim request nahi bheji.</div>
+{% endif %}
+
+{% endblock %}

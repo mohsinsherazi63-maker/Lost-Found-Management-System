@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h3 class="mb-4 fw-bold">📦 Meri Posted Items</h3>
+
+<div class="row">
+    <div class="col-md-6">
+        <h5 class="text-danger">❌ Lost Items</h5>
+        {% for item in lost_items %}
+        <div class="card shadow-sm mb-3 p-3">
+            <h6>{{ item.title }}</h6>
+            <small class="text-muted">📅 {{ item.date_lost }} | 📍 {{ item.location }}</small>
+        </div>
+        {% empty %}
+        <p class="text-muted">Koi lost item post nahi kiya.</p>
+        {% endfor %}
+    </div>
+
+    <div class="col-md-6">
+        <h5 class="text-success">✅ Found Items</h5>
+        {% for item in found_items %}
+        <div class="card shadow-sm mb-3 p-3">
+            <h6>{{ item.title }}</h6>
+            <small class="text-muted">📅 {{ item.date_found }} | 📍 {{ item.location }}</small>
+            <hr class="my-2">
+            <!-- Claims on this item -->
+            {% with item.claimrequest_set.all as claims %}
+            {% if claims %}
+            <small class="fw-bold">Claims ({{ claims.count }}):</small>
+            {% for c in claims %}
+            <div class="text-muted small">
+                👤 {{ c.user.username }} —
+                {% if c.status == 'Pending' %}
+                <span class="text-warning">Pending</span>
+                {% else %}
+                {{ c.status }}
+                {% endif %}
+            </div>
+            {% endfor %}
+            {% else %}
+            <small class="text-muted">Koi claim nahi abhi tak.</small>
+            {% endif %}
+            {% endwith %}
+        </div>
+        {% empty %}
+        <p class="text-muted">Koi found item post nahi kiya.</p>
+        {% endfor %}
+    </div>
+</div>
+
+{% endblock %}

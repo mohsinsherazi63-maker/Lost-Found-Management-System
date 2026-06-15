@@ -3,10 +3,8 @@
 
 <div class="row justify-content-center">
     <div class="col-md-4">
-
         <div class="card shadow p-4">
-
-            <h3 class="text-center mb-3">Login</h3>
+            <h3 class="text-center mb-3">🔐 Login</h3>
 
             {% if error %}
             <div class="alert alert-danger">{{ error }}</div>
@@ -14,16 +12,26 @@
 
             <form method="POST">
                 {% csrf_token %}
-
-                <input class="form-control mb-2" type="text" name="username" placeholder="Username">
-
-                <input class="form-control mb-3" type="password" name="password" placeholder="Password">
-
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Username</label>
+                    <input class="form-control" type="text"
+                           name="username" placeholder="Apna username" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Password</label>
+                    <input class="form-control" type="password"
+                           name="password" placeholder="Password" required>
+                </div>
                 <button class="btn btn-dark w-100">Login</button>
             </form>
 
+            <!-- FIX: Register link add kiya -->
+            <hr>
+            <p class="text-center text-muted mb-0">
+                Account nahi hai?
+                <a href="{% url 'register' %}">Register karein</a>
+            </p>
         </div>
-
     </div>
 </div>
 
